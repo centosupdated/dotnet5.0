@@ -20,10 +20,10 @@
 %global dotnet_cflags %(echo %optflags | sed -e 's/-fstack-clash-protection//' | sed -re 's/-specs=[^ ]*//g')
 %global dotnet_ldflags %(echo %{__global_ldflags} | sed -re 's/-specs=[^ ]*//g')
 
-%global host_version 5.0.3
-%global runtime_version 5.0.3
+%global host_version 5.0.4
+%global runtime_version 5.0.4
 %global aspnetcore_runtime_version %{runtime_version}
-%global sdk_version 5.0.103
+%global sdk_version 5.0.104
 %global templates_version %{runtime_version}
 #%%global templates_version %%(echo %%{runtime_version} | awk 'BEGIN { FS="."; OFS="." } {print $1, $2, $3+1 }')
 
@@ -496,6 +496,10 @@ echo "Testing build results for debug symbols..."
 
 
 %changelog
+* Tue Mar 02 2021 Omair Majid <omajid@redhat.com> - 5.0.104-1
+- Update to .NET SDK 5.0.104 and Runtime 5.0.4
+- Resolves: RHBZ#1934247
+
 * Wed Feb 03 2021 Omair Majid <omajid@redhat.com> - 5.0.103-1
 - Update to .NET SDK 5.0.103 and Runtime 5.0.3
 - Resolves: RHBZ#1924765
