@@ -20,10 +20,10 @@
 # until that's done, disable LTO.  This has to happen before setting the flags below.
 %define _lto_cflags %{nil}
 
-%global host_version 5.0.7
-%global runtime_version 5.0.7
+%global host_version 5.0.8
+%global runtime_version 5.0.8
 %global aspnetcore_runtime_version %{runtime_version}
-%global sdk_version 5.0.204
+%global sdk_version 5.0.205
 %global templates_version %{runtime_version}
 #%%global templates_version %%(echo %%{runtime_version} | awk 'BEGIN { FS="."; OFS="." } {print $1, $2, $3+1 }')
 
@@ -66,6 +66,8 @@ URL:            https://github.com/dotnet/
 Source0:        dotnet-v%{src_version}-SDK.tar.gz
 Source1:        check-debug-symbols.py
 Source2:        dotnet.sh.in
+
+Patch1:         source-build-remove-test-references-from-patches.patch
 
 # Disable telemetry by default; make it opt-in
 Patch500:       sdk-telemetry-optout.patch
@@ -329,6 +331,8 @@ sed -i 's|/usr/share/dotnet|%{_libdir}/dotnet|' src/runtime.*/src/installer/core
 # Disable warnings
 sed -i 's|skiptests|skiptests ignorewarnings|' repos/runtime.common.props
 
+%patch1 -p1
+
 pushd src/runtime.*
 popd
 
@@ -518,6 +522,10 @@ echo "Testing build results for debug symbols..."
 
 
 %changelog
+* Tue Aug 10 2021 Omair Majid <omajid@redhat.com> - 5.0.205-1
+- Update to .NET SDK 5.0.205 and Runtime 5.0.8
+- Resolves: RHBZ#1985445
+
 * Fri Jun 11 2021 Omair Majid <omajid@redhat.com> - 5.0.204-1
 - Update to .NET SDK 5.0.204 and Runtime 5.0.7
 - Resolves: RHBZ#1966164
