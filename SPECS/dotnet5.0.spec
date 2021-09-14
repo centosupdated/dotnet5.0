@@ -20,10 +20,10 @@
 # until that's done, disable LTO.  This has to happen before setting the flags below.
 %define _lto_cflags %{nil}
 
-%global host_version 5.0.9
-%global runtime_version 5.0.9
+%global host_version 5.0.10
+%global runtime_version 5.0.10
 %global aspnetcore_runtime_version %{runtime_version}
-%global sdk_version 5.0.206
+%global sdk_version 5.0.207
 %global templates_version %{runtime_version}
 #%%global templates_version %%(echo %%{runtime_version} | awk 'BEGIN { FS="."; OFS="." } {print $1, $2, $3+1 }')
 
@@ -529,6 +529,10 @@ echo "Testing build results for debug symbols..."
 
 
 %changelog
+* Tue Sep 07 2021 Omair Majid <omajid@redhat.com> - 5.0.207-1
+- Update to .NET SDK 5.0.207 and Runtime 5.0.10
+- Resolves: RHBZ#2000460
+
 * Fri Aug 06 2021 Omair Majid <omajid@redhat.com> - 5.0.206-1
 - Update to .NET SDK 5.0.206 and Runtime 5.0.9
 - Resolves: RHBZ#1990965
