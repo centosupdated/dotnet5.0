@@ -20,10 +20,10 @@
 # until that's done, disable LTO.  This has to happen before setting the flags below.
 %define _lto_cflags %{nil}
 
-%global host_version 5.0.10
-%global runtime_version 5.0.10
+%global host_version 5.0.11
+%global runtime_version 5.0.11
 %global aspnetcore_runtime_version %{runtime_version}
-%global sdk_version 5.0.207
+%global sdk_version 5.0.208
 %global templates_version %{runtime_version}
 #%%global templates_version %%(echo %%{runtime_version} | awk 'BEGIN { FS="."; OFS="." } {print $1, $2, $3+1 }')
 
@@ -56,7 +56,7 @@
 
 Name:           dotnet5.0
 Version:        %{sdk_rpm_version}
-Release:        3%{?dist}
+Release:        2%{?dist}
 Summary:        .NET Runtime and SDK
 License:        MIT and ASL 2.0 and BSD and LGPLv2+ and CC-BY and CC0 and MS-PL and EPL-1.0 and GPL+ and GPLv2 and ISC and OFL and zlib
 URL:            https://github.com/dotnet/
@@ -326,17 +326,17 @@ ln -s %{_libdir}/dotnet/reference-packages/Private.SourceBuild.ReferencePackages
 %endif
 
 # Fix bad hardcoded path in build
-sed -i 's|/usr/share/dotnet|%{_libdir}/dotnet|' src/runtime.*/src/installer/corehost/cli/hostmisc/pal.unix.cpp
+sed -i 's|/usr/share/dotnet|%{_libdir}/dotnet|' src/dotnet-runtime.*/src/installer/corehost/cli/hostmisc/pal.unix.cpp
 
 # Disable warnings
 sed -i 's|skiptests|skiptests ignorewarnings|' repos/runtime.common.props
 
 %patch1 -p1
 
-pushd src/runtime.*
+pushd src/dotnet-runtime.*
 popd
 
-pushd src/sdk.*
+pushd src/dotnet-sdk.*
 %patch500 -p1
 popd
 
@@ -516,6 +516,10 @@ rm -rf %{buildroot}%{_libdir}/dotnet/packs/NETStandard.Library.Ref/2.1.0
 
 
 %changelog
+* Wed Oct 13 2021 Omair Majid <omajid@redhat.com> - 5.0.208-2
+- Update to .NET SDK 5.0.208 and Runtime 5.0.11
+- Resolves: 2015936
+
 * Sun Oct 10 2021 Omair Majid <omajid@redhat.com> - 5.0.207-3
 - Disable subpackages that will be provided by .NET 6 SRPM
 - Resolves: RHBZ#1986017
