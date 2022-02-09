@@ -20,10 +20,10 @@
 # until that's done, disable LTO.  This has to happen before setting the flags below.
 %define _lto_cflags %{nil}
 
-%global host_version 5.0.13
-%global runtime_version 5.0.13
+%global host_version 5.0.14
+%global runtime_version 5.0.14
 %global aspnetcore_runtime_version %{runtime_version}
-%global sdk_version 5.0.210
+%global sdk_version 5.0.211
 %global templates_version %{runtime_version}
 #%%global templates_version %%(echo %%{runtime_version} | awk 'BEGIN { FS="."; OFS="." } {print $1, $2, $3+1 }')
 
@@ -516,6 +516,10 @@ rm -rf %{buildroot}%{_libdir}/dotnet/packs/NETStandard.Library.Ref/2.1.0
 
 
 %changelog
+* Fri Jan 28 2022 Omair Majid <omajid@redhat.com> - 5.0.211-1
+- Update to .NET SDK 5.0.211 and Runtime 5.0.14
+- Resolves: RHBZ#2047767
+
 * Thu Dec 09 2021 Omair Majid <omajid@redhat.com> - 5.0.210-1
 - Update to .NET SDK 5.0.210 and Runtime 5.0.13
 - Resolves: RHBZ#2030738
