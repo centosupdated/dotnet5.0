@@ -20,10 +20,10 @@
 # until that's done, disable LTO.  This has to happen before setting the flags below.
 %define _lto_cflags %{nil}
 
-%global host_version 5.0.15
-%global runtime_version 5.0.15
+%global host_version 5.0.17
+%global runtime_version 5.0.17
 %global aspnetcore_runtime_version %{runtime_version}
-%global sdk_version 5.0.212
+%global sdk_version 5.0.214
 %global templates_version %{runtime_version}
 #%%global templates_version %%(echo %%{runtime_version} | awk 'BEGIN { FS="."; OFS="." } {print $1, $2, $3+1 }')
 
@@ -56,7 +56,7 @@
 
 Name:           dotnet5.0
 Version:        %{sdk_rpm_version}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        .NET Runtime and SDK
 License:        MIT and ASL 2.0 and BSD and LGPLv2+ and CC-BY and CC0 and MS-PL and EPL-1.0 and GPL+ and GPLv2 and ISC and OFL and zlib
 URL:            https://github.com/dotnet/
@@ -188,6 +188,8 @@ Requires:       dotnet-hostfxr-5.0%{?_isa} >= %{host_rpm_version}-%{release}
 # libicu is dlopen()ed
 Requires:       libicu%{?_isa}
 
+# See src/runtime.*/src/libraries/Native/AnyOS/brotli-version.txt
+Provides:       bundled(brotli) = 1.0.9
 %if %{use_bundled_libunwind}
 Provides: bundled(libunwind) = 1.3
 %endif
@@ -519,6 +521,14 @@ rm -rf %{buildroot}%{_libdir}/dotnet/packs/NETStandard.Library.Ref/2.1.0
 
 
 %changelog
+* Thu May 05 2022 Omair Majid <omajid@redhat.com> - 5.0.214-1
+- Update to .NET SDK 5.0.214 and Runtime 5.0.17
+- Resolves: RHBZ#2082258
+
+* Thu Apr 28 2022 Omair Majid <omajid@redhat.com> - 5.0.213-2
+- Update to .NET SDK 5.0.213 and Runtime 5.0.16
+- Resolves: RHBZ#2080053
+
 * Wed Mar 23 2022 Omair Majid <omajid@redhat.com> - 5.0.212-2
 - Update to .NET SDK 5.0.212 and Runtime 5.0.15
 - Resolves: RHBZ#2060495
